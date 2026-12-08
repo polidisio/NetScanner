@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 import urllib.request
 import json
 import subprocess
@@ -53,7 +54,7 @@ email_data = {
 }
 
 cmd = ['curl', '-s', '-X', 'POST', 'https://api.resend.com/emails',
-       '-H', 'Authorization: Bearer e_BNZqQcAu_CXy8q5qscoZ8XcwoehfVdZfx',
+       '-H', 'Authorization: Bearer ' + os.environ['RESEND_API_KEY'],
        '-H', 'Content-Type: application/json',
        '-d', json.dumps(email_data)]
 

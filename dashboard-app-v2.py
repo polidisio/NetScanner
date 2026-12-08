@@ -1,4 +1,5 @@
 from flask import Flask, render_template_string, jsonify, request
+import os
 import json
 import requests
 import subprocess
@@ -7,7 +8,7 @@ from datetime import datetime
 app = Flask(__name__)
 
 MESSAGES_FILE = '/home/jmaudisio/dashboard/messages.json'
-TELEGRAM_BOT_TOKEN = '8687530263:AAHD9ZVHb5hPIfrucuSbngw1vgT3vcFArQw'
+TELEGRAM_BOT_TOKEN = os.environ['TELEGRAM_BOT_TOKEN']
 
 def load_messages():
     try:

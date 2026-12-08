@@ -9,7 +9,7 @@ TOKENS=$(/opt/homebrew/bin/openclaw status 2>/dev/null | grep -E "k/200k|k/128k"
 
 # Send email via Resend
 curl -s -X POST "https://api.resend.com/emails" \
-  -H "Authorization: Bearer e_BNZqQcAu_CXy8q5qscoZ8XcwoehfVdZfx" \
+  -H "Authorization: Bearer ${RESEND_API_KEY:?falta RESEND_API_KEY}" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
 {

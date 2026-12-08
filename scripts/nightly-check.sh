@@ -26,7 +26,7 @@ send_resend_alert() {
     local body="$2"
     
     curl -s -X POST "https://api.resend.com/emails" \
-      -H "Authorization: Bearer e_BNZqQcAu_CXy8q5qscoZ8XcwoehfVdZfx" \
+      -H "Authorization: Bearer ${RESEND_API_KEY}" \
       -H "Content-Type: application/json" \
       -d @- <<EOF
 {
